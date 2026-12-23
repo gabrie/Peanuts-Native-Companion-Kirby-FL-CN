@@ -12,7 +12,7 @@ Peanuts Native / Eden Duo 双屏伴随程序，适配 Duo Lite Plus 4:3 下屏�
 
 ## 修复的原 companion bug
 
-下面几处都是原 companion（官方 1.0.0）在本机上就存在的问题，不是汉化引入的；逐个写明根因和修法，代码修改在 `source/` 的补丁脚本里。
+下面几处都是原 companion（官方 1.0.0）在本机上就存在的问题，不是汉化引入的；逐个写明根因和修法，代码修改在 `source/` 的补丁脚本和 `source/native/modules/` 的改过模块源码里。
 
 ### 1. 下屏不跟随游戏，一直停在「读取存档后开始」
 
@@ -48,7 +48,12 @@ cat 01004D300C5AE000-KirbyAndTheForgottenLand-1.0.4.dsmod.zip.b64.part0 | base64
 - `terms.py` / `msbt.py`：官方中文文本表核对工具。
 - `package.py` / `build.sh`：打包与模块构建。
 
-跟随修复（pipe 兜底读）的改动在 Ubuntu 构建树 `src-cn` 的模块源码里；该构建树是官方源码的完整检出（673M），未整树随附，修法与诊断过程已在上面写明。
+改过的模块源码已随附在 `source/native/modules/`（相对官方 igawa6/eden-duo-companions 最新源码，只附改过的文件，未整树随附）：
+
+- `01004D300C5AE000.cpp`：跟随修复（pipe 兜底读 + KFLDIAG / KFLDIAG2 诊断日志）、文本表切官方简中。
+- `kfl_data.h` / `kfl_view.cpp` / `kirby_assets.cpp`：中文文本表路径与界面翻译相关改动。
+- `kirby_font.cpp`：字体三处修复（CHI 区域、组合文件名两种都试、YAML XBIN4 绝对偏移、空白 glyph 兜底、图集扩展）。
+- `lz4frame.h`：构建时补入的 LZ4 frame 头文件（BSD 2-Clause，Yann Collet），官方源码树里没有这份。
 
 ## 许可
 

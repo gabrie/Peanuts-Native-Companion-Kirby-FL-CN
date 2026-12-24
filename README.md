@@ -58,3 +58,14 @@ cat 01004D300C5AE000-KirbyAndTheForgottenLand-1.0.4.dsmod.zip.b64.part0 | base64
 ## 许可
 
 GPL-3.0，见 LICENSE。基于 igawa6/eden-duo-companions 官方包修改。
+
+
+## 完整源码重建（2026-12-24）
+
+此前本地源码文件夹已删，仓库只有成品包和部分改动记录。现按官方源码
+（igawa6/eden-duo-companions 基线 `14e09fb`，与交付版 1.0.4 的官方基线一致）
+加本汉化/适配改动记录重建完整源码：`source/` 下含 `native/`、`tools/`、
+`packages/KirbyAndTheForgottenLand/`、`docs/`，只收源码、不收编译过程文件。
+构建命令见 `source/BUILD.md`，克隆后按命令可直接编译出 `01004D300C5AE000.so`（已实测）。
+重建产物功能与交付版一致，逐字节不保证相同。
+Ubuntu 本地源码文件夹与本仓库 main 一致。

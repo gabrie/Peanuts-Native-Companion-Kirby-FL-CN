@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "type": "dual-screen-mod",
+ "title_id": "01004D300C5AE000",
+ "name": "星之卡比 探索发现下屏插件",
+ "version": "1.0.4",
+ "min_runtime": 22,
+ "requires_module": true,
+ "module": {
+  "abi": 1,
+  "build_ids": [
+   "A6CE40DC3AEDB1BECACD2F1FF4515307C7F2E630000000000000000000000000"
+  ],
+  "libraries": {
+   "linux-x86_64": {
+    "path": "modules/linux-x86_64/01004D300C5AE000.so",
+    "sha256": "a8577e0b33bb2ef0b117636b1e07ee81f3b25359bcc775151d9b1d40d9546d8f"
+   },
+   "android-arm64-v8a": {
+    "path": "modules/android-arm64-v8a/01004D300C5AE000.so",
+    "sha256": "4c68d644d3da338eb151acb69e09d4edfdcda8df8daeee46463e401568b58749"
+   }
+  }
+ }
+}

@@ -1417,12 +1417,9 @@ endif()
 
 # Kirby's Return to Dream Land Deluxe: pictures, fonts and models decoded from the player's romfs, whose
 # archives are zstd or LZ4 frames, so LZ4's frame decoder is compiled in next to the zstd decoder.
-file(GLOB KIRBY_LZ4_LIB LIST_DIRECTORIES true "${EDEN_CPM_CACHE}/lz4/*/lib")
-list(LENGTH KIRBY_LZ4_LIB lz4_count)
-if(NOT lz4_count EQUAL 1)
-    message(FATAL_ERROR "Expected one lz4 source in ${EDEN_CPM_CACHE}/lz4; configure the compatible Eden Duo checkout first")
-endif()
-list(GET KIRBY_LZ4_LIB 0 KIRBY_LZ4_LIB)
+# lz4 1.10.0 vendored in third_party/lz4 (BSD-2-Clause): the Eden SDK CPM cache
+# copy is zeroed out, so a fresh clone must not depend on it.
+set(KIRBY_LZ4_LIB "${CMAKE_CURRENT_LIST_DIR}/third_party/lz4")
 set(KIRBY_LZ4_SOURCES
     "${KIRBY_LZ4_LIB}/lz4.c"
     "${KIRBY_LZ4_LIB}/lz4hc.c"
